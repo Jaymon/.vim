@@ -35,6 +35,37 @@
 "
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
+"""
+" `type ...` doesn't need a special syntax, it can inherit
+"""
+syn clear pythonType
+
+
+"""
+" Completely redefine the built-in `pythonBuiltin` and `pythonStatement` to
+" remove the default `id` and/or `type` rules and then redefine `id` and
+" `type` to only be considered as builtins when they are function calls (which
+" is done after `pythonFunctionCall`
+"""
+syntax clear pythonStatement
+syn keyword pythonStatement	as assert break continue del global
+syn keyword pythonStatement	lambda nonlocal pass return with yield
+syn keyword pythonStatement	class nextgroup=pythonClass skipwhite
+syn keyword pythonStatement	def nextgroup=pythonFunction skipwhite
+
+syntax clear pythonBuiltin
+syn keyword pythonBuiltin	quit exit copyright credits license
+syn keyword pythonBuiltin	abs all any ascii bin bool breakpoint bytearray
+syn keyword pythonBuiltin	bytes callable chr classmethod compile complex
+syn keyword pythonBuiltin	delattr dict dir divmod enumerate eval exec
+syn keyword pythonBuiltin	filter float format frozenset getattr globals
+syn keyword pythonBuiltin	hasattr hash help hex input int isinstance
+syn keyword pythonBuiltin	issubclass iter len list locals map max
+syn keyword pythonBuiltin	memoryview min next object oct open ord pow
+syn keyword pythonBuiltin	print property range repr reversed round set
+syn keyword pythonBuiltin	setattr slice sorted staticmethod str sum super
+syn keyword pythonBuiltin	tuple vars zip __import__
+
 
 " Single out python class definitions so they can be highlighted differently
 " than python functions
@@ -227,36 +258,9 @@ hi link pythonConstant Constant
 hi link pythonBoolean Constant
 
 
-"""
-" `type ...` doesn't need a special syntax, it can inherit
-"""
-syn clear pythonType
-
-
-"""
-" Completely redefine the built-in `pythonBuiltin` and `pythonStatement` to
-" remove the default `id` and/or `type` rules and then redefine `id` and
-" `type` to only be considered as builtins when they are function calls
-"""
-syntax clear pythonStatement
-syn keyword pythonStatement	as assert break continue del global
-syn keyword pythonStatement	lambda nonlocal pass return with yield
-syn keyword pythonStatement	class nextgroup=pythonClass skipwhite
-syn keyword pythonStatement	def nextgroup=pythonFunction skipwhite
-
-syntax clear pythonBuiltin
-syn keyword pythonBuiltin	quit exit copyright credits license
-syn keyword pythonBuiltin	abs all any ascii bin bool breakpoint bytearray
-syn keyword pythonBuiltin	bytes callable chr classmethod compile complex
-syn keyword pythonBuiltin	delattr dict dir divmod enumerate eval exec
-syn keyword pythonBuiltin	filter float format frozenset getattr globals
-syn keyword pythonBuiltin	hasattr hash help hex input int isinstance
-syn keyword pythonBuiltin	issubclass iter len list locals map max
-syn keyword pythonBuiltin	memoryview min next object oct open ord pow
-syn keyword pythonBuiltin	print property range repr reversed round set
-syn keyword pythonBuiltin	setattr slice sorted staticmethod str sum super
-syn keyword pythonBuiltin	tuple vars zip __import__
+" Redefine id and type to only be considered builtin when followed by some
+" sort of parenthesis. This needs to be after `pythonFunctionCall` so they
+" take precedence
 syntax match pythonBuiltin "\<id\ze("
 syntax match pythonBuiltin "\<type\ze\([([]\)"
-
 
