@@ -43,9 +43,9 @@ syn clear pythonType
 
 """
 " Completely redefine the built-in `pythonBuiltin` and `pythonStatement` to
-" remove the default `id` and/or `type` rules and then redefine `id` and
-" `type` to only be considered as builtins when they are function calls (which
-" is done after `pythonFunctionCall`
+" remove the default `id`, `format`, and `type` rules and then redefine
+" redefine them only be considered as builtins when they are function
+" calls (which is done after `pythonFunctionCall)`
 """
 syntax clear pythonStatement
 syn keyword pythonStatement	as assert break continue del global
@@ -58,7 +58,7 @@ syn keyword pythonBuiltin	quit exit copyright credits license
 syn keyword pythonBuiltin	abs all any ascii bin bool breakpoint bytearray
 syn keyword pythonBuiltin	bytes callable chr classmethod compile complex
 syn keyword pythonBuiltin	delattr dict dir divmod enumerate eval exec
-syn keyword pythonBuiltin	filter float format frozenset getattr globals
+syn keyword pythonBuiltin	filter float frozenset getattr globals
 syn keyword pythonBuiltin	hasattr hash help hex input int isinstance
 syn keyword pythonBuiltin	issubclass iter len list locals map max
 syn keyword pythonBuiltin	memoryview min next object oct open ord pow
@@ -263,4 +263,5 @@ hi link pythonBoolean Constant
 " take precedence
 syntax match pythonBuiltin "\<id\ze("
 syntax match pythonBuiltin "\<type\ze\([([]\)"
+syntax match pythonBuiltin "\<format\ze("
 
