@@ -43,8 +43,8 @@ syn clear pythonType
 
 """
 " Completely redefine the built-in `pythonBuiltin` and `pythonStatement` to
-" remove the default `id`, `format`, and `type` rules and then redefine
-" redefine them only be considered as builtins when they are function
+" remove the default `id`, `format`, `filter`, and `type` rules and then
+" redefine redefine them only be considered as builtins when they are function
 " calls (which is done after `pythonFunctionCall)`
 """
 syntax clear pythonStatement
@@ -58,7 +58,7 @@ syn keyword pythonBuiltin	quit exit copyright credits license
 syn keyword pythonBuiltin	abs all any ascii bin bool breakpoint bytearray
 syn keyword pythonBuiltin	bytes callable chr classmethod compile complex
 syn keyword pythonBuiltin	delattr dict dir divmod enumerate eval exec
-syn keyword pythonBuiltin	filter float frozenset getattr globals
+syn keyword pythonBuiltin	float frozenset getattr globals
 syn keyword pythonBuiltin	hasattr hash help hex input int isinstance
 syn keyword pythonBuiltin	issubclass iter len list locals map max
 syn keyword pythonBuiltin	memoryview min next object oct open ord pow
@@ -264,4 +264,10 @@ hi link pythonBoolean Constant
 syntax match pythonBuiltin "\<id\ze("
 syntax match pythonBuiltin "\<type\ze\([([]\)"
 syntax match pythonBuiltin "\<format\ze("
+syntax match pythonBuiltin "\<filter\ze("
+
+
+" Python type definition should be highlighted like a definition statement
+syntax match pythonType "\<type\>\ze\s\+\h\w*"
+hi link pythonType pythonDefStatement
 
