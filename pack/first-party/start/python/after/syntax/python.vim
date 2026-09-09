@@ -59,7 +59,7 @@ syn keyword pythonBuiltin	abs all any ascii bin bool breakpoint bytearray
 syn keyword pythonBuiltin	bytes callable chr classmethod compile complex
 syn keyword pythonBuiltin	delattr dict dir divmod enumerate eval exec
 syn keyword pythonBuiltin	float frozenset getattr globals
-syn keyword pythonBuiltin	hasattr hash help hex input int isinstance
+syn keyword pythonBuiltin	hasattr hash help hex int isinstance
 syn keyword pythonBuiltin	issubclass iter len list locals map max
 syn keyword pythonBuiltin	memoryview min next object oct open ord pow
 syn keyword pythonBuiltin	print property range repr reversed round set
@@ -265,6 +265,7 @@ syntax match pythonBuiltin "\<id\ze("
 syntax match pythonBuiltin "\<type\ze\([([]\)"
 syntax match pythonBuiltin "\<format\ze("
 syntax match pythonBuiltin "\<filter\ze("
+syntax match pythonBuiltin "\<input\ze("
 
 
 " Python type definition should be highlighted like a definition statement
