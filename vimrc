@@ -114,11 +114,12 @@ Plug 'tpope/vim-surround'
 " https://github.com/Jaymon/vim-commentify
 Plug 'Jaymon/vim-commentify'
 
+" 2026-12-4 - I disabled the LSP plugins because I never use them
 " https://github.com/prabirshrestha/vim-lsp
-Plug 'prabirshrestha/vim-lsp'
+"Plug 'prabirshrestha/vim-lsp'
 
 " https://github.com/mattn/vim-lsp-settings
-Plug 'mattn/vim-lsp-settings'
+"Plug 'mattn/vim-lsp-settings'
 
 call plug#end()
 
@@ -480,16 +481,28 @@ xnoremap <silent> [{ :<C-U>execute "normal gv" . v:count1 . "[m"<CR>
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Whitespace delims
 " http://www.utf8-chartable.de/unicode-utf8-table.pl?start=8192
-"
-" Characters until 12-3-2024: ‧․
-" 
-" Current characters: \u0701 and \u0702
+" https://www.compart.com/en/unicode/category/Po
+
+" Characters until 12-4-2026: \u0701 and \u0702
 "   https://www.compart.com/en/unicode/category/Po
 "   https://www.compart.com/en/unicode/scripts/Syrc
+"set listchars=tab:܁\ ,leadmultispace:܁\ \ \ ,eol:܂,trail:܁,extends:܁,precedes:܁
+
+" Characters until 12-3-2024: ‧․
 "set listchars=tab:‧\ ,space:‧,eol:․,trail:‧,extends:‧,precedes:‧
 "set listchars=tab:‧\ ,leadmultispace:‧\ \ \ ,eol:․,trail:‧,extends:‧,precedes:‧
 "set listchars=tab:܁\ ,leadmultispace:܁\ \ \ ,eol:․,trail:܁,extends:܁,precedes:܁
-set listchars=tab:܁\ ,leadmultispace:܁\ \ \ ,eol:܂,trail:܁,extends:܁,precedes:܁
+
+" Current chars:
+" https://www.compart.com/en/unicode/U+0A76
+" https://www.compart.com/en/unicode/U+A4F8
+"
+" I was looking for characters that weren't right to left since I've had some
+" issues in other places using \u701 and I've been having to restart vim
+" because it starts kind of messing up after awhile, so I'm going to see if
+" maybe it was because previously I used R->L characters. I found A4F8 while
+" asking ChatGPT about characters similar to U+2024
+set listchars=tab:੶\ ,leadmultispace:੶\ \ \ ,eol:ꓸ,trail:੶,extends:੶,precedes:੶
 set list
 
 
